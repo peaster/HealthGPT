@@ -25,7 +25,10 @@ class HealthGPTAppDelegate: SpeziAppDelegate {
                 self.healthKit
             }
             LLMRunner {
-                LLMOpenAIPlatform(configuration: .init(authToken: .keychain(tag: .openAIKey, username: "edu.stanford.healthgpt")))
+                LLMOpenAIPlatform(configuration: .init(
+                    serverUrl: Self.litellmServerURL,
+                    authToken: .keychain(tag: .openAIKey, username: "edu.stanford.healthgpt")
+                ))
                 LLMFogPlatform(configuration: .init(host: "spezillmfog.local", connectionType: .http, authToken: .none))
                 LLMLocalPlatform()
                 LLMMockPlatform()
@@ -37,6 +40,10 @@ class HealthGPTAppDelegate: SpeziAppDelegate {
     }
     
     
+    /// LiteLLM proxy server URL — change this to your VPS address.
+    // swiftlint:disable:next force_unwrapping
+    static let litellmServerURL = URL(string: "https://your-litellm-server.example.com:4000/v1")!
+
     private var healthKit: HealthKit {
         HealthKit {
             RequestReadAccess(
