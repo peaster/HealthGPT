@@ -17,6 +17,9 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
 
     @AppStorage(StorageKeys.enableTextToSpeech) private var enableTextToSpeech = StorageKeys.Defaults.enableTextToSpeech
+    @AppStorage(StorageKeys.llmSource) private var llmSource = StorageKeys.Defaults.llmSource
+    @AppStorage(StorageKeys.useCustomOpenAIEndpoint) private var useCustomEndpoint = StorageKeys.Defaults.useCustomOpenAIEndpoint
+    @AppStorage(StorageKeys.customOpenAIEndpoint) private var customEndpoint = StorageKeys.Defaults.customOpenAIEndpoint
 
     @State private var path = ManagedNavigationStack.Path()
     @State private var didComplete = false
@@ -27,6 +30,9 @@ struct SettingsView: View {
         ManagedNavigationStack(didComplete: self.$didComplete, path: self.path) {
             List {
                 self.changeModelSettings
+                if llmSource == .openai {
+                    self.openAIEndpointSettings
+                }
                 self.chatSettings
                 self.speechSettings
                 self.disclaimer
@@ -55,6 +61,33 @@ struct SettingsView: View {
                 self.path.append(customView: LLMSourceSelection())
             }
                 .accessibilityIdentifier("changeModelButton")
+        }
+    }
+    
+    private var openAIEndpointSettings: some View {
+        Section("OpenAI API Settings") {
+            Toggle("Use Custom Endpoint", isOn: $useCustomEndpoint)
+                .onChange(of: useCustomEndpoint) { _, _ in
+                    // Note: App restart required for endpoint changes to take effect
+                }
+            
+            if useCustomEndpoint {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("API Endpoint URL")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    TextField("https://api.openai.com/v1", text: $customEndpoint)
+                        .textFieldStyle(.roundedBorder)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                        .keyboardType(.URL)
+                }
+                
+                // swiftlint:disable:next line_length
+                Text("Enter the base URL for any OpenAI-compatible API (e.g., LocalAI, Ollama, Azure OpenAI). **Restart the app** for changes to take effect.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
     

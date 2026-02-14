@@ -33,7 +33,7 @@ struct LLMSourceSelection: View {
                 ) {
                     switch self.llmSource {
                     case .openai:
-                        self.onboardingNavigationPath.append(customView: OpenAIAPIKey())
+                        self.onboardingNavigationPath.append(customView: OpenAIEndpointSetup())
                     case .fog:
                         self.onboardingNavigationPath.append(customView: FogInformationView())
                     case .local:

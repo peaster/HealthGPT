@@ -13,6 +13,9 @@ enum StorageKeys {
     enum Defaults {
         static let enableTextToSpeech = false
         static let llmSource = LLMSource.openai
+        static let openAIModel = "gpt-4o"
+        static let useCustomOpenAIEndpoint = false
+        static let customOpenAIEndpoint = "https://api.openai.com/v1"
     }
 
     // MARK: - Onboarding
@@ -29,4 +32,8 @@ enum StorageKeys {
     /// The value should correspond to the registered model name available on the fog node.
     /// HealthGPT uses this name to resolve and load the correct model.
     static let fogModel = "fog.model"
+    /// A `Bool` flag indicating if a custom OpenAI-compatible endpoint should be used
+    static let useCustomOpenAIEndpoint = "openAI.useCustomEndpoint"
+    /// A `String` containing the custom OpenAI-compatible API endpoint URL
+    static let customOpenAIEndpoint = "openAI.customEndpoint"
 }
