@@ -41,7 +41,7 @@ class HealthGPTAppDelegate: SpeziAppDelegate {
     
     
     /// OpenAI-compatible server URL — reads from user defaults or uses default OpenAI endpoint.
-    static var openAIServerURL: URL {
+    nonisolated static var openAIServerURL: URL {
         let useCustom = UserDefaults.standard.bool(forKey: StorageKeys.useCustomOpenAIEndpoint)
         
         if useCustom,
